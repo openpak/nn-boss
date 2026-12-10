@@ -1,3 +1,1 @@
-import path from 'path';
-
-export const seedFolder = path.join(__dirname, '../../seeding');
+export const seedFolder = process.env.BOSS_SEED_DIR || '/data/seeding';
