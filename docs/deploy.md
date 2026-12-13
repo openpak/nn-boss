@@ -3,8 +3,15 @@
 Fork of Pretendo's `BOSS` (AGPL-3.0), moved to the `account.v2` gRPC contract that OpenPak's
 Wii U/3DS adapter ([`nn-account`](../../nn-account)) serves, and pointed at
 [`nn-friends`](../../nn-friends). Image: `ghcr.io/openpak/nn-boss` on tag; settings in
-`example.env`. The three BOSS keys are console-dumped secrets an operator supplies
-privately; without them the service runs but cannot sign SpotPass content.
+`example.env`. Supply signing material privately at runtime. Without it the service
+runs but cannot sign SpotPass content. Keep signing material out of Git and image builds.
+
+## Seed data
+
+The server image contains no tasksheets or task files. Normal startup uses the configured
+database and storage. Seeding is a separate operator action. Mount an approved seed directory
+read-only and set `BOSS_SEED_DIR` to its path inside the container (default `/data/seeding`).
+See the [seed layout](../seeding/README.md). Confirm permission for each file before import.
 
 ## Account erasure
 

@@ -4,7 +4,8 @@ export default [
 	...eslintConfig,
 	{
 		ignores: [
-			'scripts/*'
+			'scripts/*',
+			'dist-test/**'
 		]
 	}
 ];

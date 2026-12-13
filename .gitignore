@@ -64,7 +64,13 @@ cdn/storage
 *.byaml
 *.byaml.checksum
 *.bak
-!/seeding/**/*
 next-session.md
 NEXT-SESSION.md
 dist-test
+
+# Operator data belongs outside the source tree.
+/seeding/*
+!/seeding/README.md
+/scratch-cdn/
+/files/
+/tasksheets/

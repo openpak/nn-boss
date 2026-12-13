@@ -1,5 +1,8 @@
-.git
-.env
-node_modules
-dist
-logs
+# Only send build inputs. Operator assets and signing files stay on the host.
+**
+!boss
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsup.config.ts
+!src/**/*.ts
