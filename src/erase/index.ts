@@ -9,7 +9,7 @@ import { makePidResolver } from '@/erase/pids';
 
 // Serves the erase endpoint on ERASE_ADDR (default :9099, container network only). Without
 // ACCOUNT_ERASE_KEY or the core settings nothing is served.
-export function startEraseServer(): void {
+export function startEraseServer(): http.Server | undefined {
 	const key = process.env.ACCOUNT_ERASE_KEY?.trim() || '';
 	const coreHost = process.env.PN_BOSS_CONFIG_OPEN_PAK_CORE_HOST?.trim() || '';
 	const corePort = process.env.PN_BOSS_CONFIG_OPEN_PAK_CORE_PORT?.trim() || '';
@@ -45,5 +45,5 @@ export function startEraseServer(): void {
 	const idx = addr.lastIndexOf(':');
 	const host = addr.slice(0, idx) || undefined;
 	const port = Number(addr.slice(idx + 1));
-	http.createServer(handler).listen(port, host, () => logger.info(`Erase endpoint on ${addr}`));
+	return http.createServer(handler).listen(port, host, () => logger.info(`Erase endpoint on ${addr}`));
 }

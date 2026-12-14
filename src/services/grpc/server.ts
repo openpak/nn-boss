@@ -10,7 +10,7 @@ import { bossServiceImplementationV2 } from '@/services/grpc/boss/v2/implementat
 import { config } from '@/config-manager';
 import type { Server } from 'nice-grpc';
 
-export async function startGRPCServer(): Promise<void> {
+export async function startGRPCServer(): Promise<Server> {
 	const server: Server = createServer({
 		'grpc.max_receive_message_length': config.grpc.max_receive_message_length * 1024 * 1024,
 		'grpc.max_send_message_length': config.grpc.max_send_message_length * 1024 * 1024
@@ -20,4 +20,5 @@ export async function startGRPCServer(): Promise<void> {
 	server.with(apiKeyMiddlewareV2).with(authenticationMiddlewareV2).add(BossServiceDefinitionV2, bossServiceImplementationV2);
 
 	await server.listen(`${config.grpc.boss.address}:${config.grpc.boss.port}`);
+	return server;
 }

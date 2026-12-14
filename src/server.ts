@@ -16,10 +16,6 @@ import { startEraseServer } from '@/erase';
 import { setupScheduler } from './scheduled';
 
 process.title = 'Pretendo - BOSS';
-process.on('SIGTERM', () => {
-	process.exit(0);
-});
-
 const app = express();
 
 logger.info('Setting up Middleware');
@@ -78,14 +74,49 @@ async function main(): Promise<void> {
 	await setupScheduler();
 	logger.success('Scheduler started');
 
-	await startGRPCServer();
+	const grpc = await startGRPCServer();
 	logger.success(`gRPC server started at address ${config.grpc.boss.address}:${config.grpc.boss.port}`);
 
-	startEraseServer();
+	const erase = startEraseServer();
 
-	app.listen(config.http.port, () => {
+	const api = app.listen(config.http.port, () => {
 		logger.success(`HTTP server started on port ${config.http.port}`);
 	});
+
+	let stopping = false;
+	function shutdown(): void {
+		if (stopping) {
+			return;
+		}
+		stopping = true;
+		setTimeout(() => {
+			console.warn('Shutdown deadline reached, closing remaining connections');
+			process.exit(0);
+		}, 6000).unref();
+
+		async function drain(): Promise<void> {
+			const pending = [api, erase].map(server => new Promise<void>((resolve, reject) => {
+				if (!server) {
+					resolve();
+					return;
+				}
+				server.close(error => error ? reject(error) : resolve());
+			}));
+			pending.push(grpc.shutdown());
+			await Promise.all(pending);
+		}
+
+		drain().then(() => process.exit(0), (error) => {
+			console.error(error);
+			process.exit(1);
+		});
+	}
+
+	process.on('SIGTERM', shutdown);
+	process.on('SIGINT', shutdown);
 }
 
-main().catch(console.error);
+main().catch((error) => {
+	console.error(error);
+	process.exit(1);
+});

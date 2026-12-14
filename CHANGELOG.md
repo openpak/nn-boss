@@ -6,6 +6,10 @@ of truth; this file is the readable summary.
 Note: the early history below is the upstream project (Pretendo);
 OpenPak work starts at the port/fork commit.
 
+## v0.3.4 — 2026-12-14
+
+- Handle termination during service restarts. Allow active requests up to six seconds to finish. Long-lived connections can close at the deadline.
+
 ## v0.3.0 — 2026-11-06
 
 - Postgres instead of Mongo (card openpak/prds#20). Tables `boss_tasks`, `boss_files_wup`, `boss_files_ctr`,

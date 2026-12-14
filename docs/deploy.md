@@ -41,3 +41,9 @@ node scripts/migrate-from-mongo.cjs <dir>
 Rollback: pin `Image=ghcr.io/openpak/nn-boss:0.2.0` in the quadlet and restore
 `PN_BOSS_CONFIG_MONGO_CONNECTION_STRING`; restart `openpak-nn-boss`. Content published after the cutover would
 have to be re-seeded (`npm run cli -- seed`).
+
+## Process termination
+
+Send `SIGTERM` or `SIGINT` and allow at least ten seconds before forcing a stop.
+Allow active requests up to six seconds to finish. Long-lived connections can close at the deadline.
+Check the service logs before retrying interrupted writes.
