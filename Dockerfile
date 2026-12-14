@@ -4,7 +4,7 @@ ARG app_dir="/home/node/app"
 
 
 # * Base Node.js image
-FROM node:20-alpine AS base
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS base
 ARG app_dir
 WORKDIR ${app_dir}
 
